@@ -1,0 +1,16 @@
+# Enable CORS for all origins
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS, PUT, DELETE"
+    Header set Access-Control-Allow-Headers "*"
+</IfModule>
+
+# Allow full access to all files and directories
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+
+# Disable rewriting entirely (if any other rewrites exist)
+<IfModule mod_rewrite.c>
+    RewriteEngine Off
+</IfModule>
